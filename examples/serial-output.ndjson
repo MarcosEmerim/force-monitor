@@ -1,0 +1,7 @@
+{"timestamp_ms":35533,"frequency_hz":24.0958,"force_n":5.29,"mass_g":539,"status":"BAIXA_SENSIBILIDADE","samples":48}
+{"timestamp_ms":36033,"frequency_hz":0.7489,"force_n":0,"mass_g":0,"status":"REPOUSO","samples":1}
+{"timestamp_ms":36533,"frequency_hz":null,"force_n":null,"mass_g":null,"status":"SEM_SINAL","samples":0}
+{"timestamp_ms":37033,"frequency_hz":10.5,"force_n":null,"mass_g":null,"status":"ABAIXO_DA_FAIXA","samples":21}
+{"timestamp_ms":37533,"frequency_hz":24.55,"force_n":null,"mass_g":null,"status":"ACIMA_DA_FAIXA","samples":49}
+{"timestamp_ms":38033,"frequency_hz":21.7156,"force_n":1.96,"mass_g":200,"status":"NORMAL","samples":43}
+{"timestamp_ms":500,"frequency_hz":0,"force_n":null,"mass_g":null,"status":"ABAIXO_DA_FAIXA","samples":0}

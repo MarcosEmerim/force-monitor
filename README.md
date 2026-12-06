@@ -160,16 +160,7 @@ force-monitor/
   vite.config.ts
 ```
 
-Não há vínculo com repositórios Futrox/amigo secreto nem dependência de código desses projetos. O código é modular e pode ser editado em qualquer editor. O ZIP não contém metadados `.git`. O repositório está disponível em [MarcosEmerim/force-monitor](https://github.com/MarcosEmerim/force-monitor), sem deploy do aplicativo.
-
-Para obter o projeto pelo Git:
-
-```sh
-git clone https://github.com/MarcosEmerim/force-monitor.git
-cd force-monitor
-npm install
-npm run dev
-```
+Não há vínculo com repositórios Futrox/amigo secreto nem dependência de código desses projetos. O código é modular e pode ser editado em qualquer editor. O ZIP é a raiz de um projeto pronto para versionamento; não contém metadados `.git`. Nada foi publicado no GitHub.
 
 ## Referências de implementação
 

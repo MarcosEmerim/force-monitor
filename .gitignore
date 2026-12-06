@@ -11,3 +11,5 @@ test-results/
 playwright-report/
 .vscode/*
 !.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json

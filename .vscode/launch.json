@@ -1,0 +1,25 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Force Monitor: Chrome (F5)",
+      "type": "chrome",
+      "request": "launch",
+      "url": "http://localhost:5173",
+      "webRoot": "${workspaceFolder}",
+      "preLaunchTask": "Force Monitor: iniciar Vite",
+      "sourceMaps": true,
+      "skipFiles": ["**/node_modules/**"]
+    },
+    {
+      "name": "Force Monitor: Edge",
+      "type": "msedge",
+      "request": "launch",
+      "url": "http://localhost:5173",
+      "webRoot": "${workspaceFolder}",
+      "preLaunchTask": "Force Monitor: iniciar Vite",
+      "sourceMaps": true,
+      "skipFiles": ["**/node_modules/**"]
+    }
+  ]
+}

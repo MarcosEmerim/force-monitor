@@ -1,0 +1,43 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Force Monitor: iniciar Vite",
+      "type": "process",
+      "command": "node",
+      "args": [
+        "${workspaceFolder}/node_modules/vite/bin/vite.js",
+        "--host", "localhost",
+        "--port", "5173",
+        "--strictPort",
+        "--clearScreen", "false"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": { "NO_COLOR": "1", "FORCE_COLOR": "0" }
+      },
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "force-monitor-vite",
+        "pattern": {
+          "regexp": "^(.*):(\\d+):(\\d+): (.*)$",
+          "file": 1,
+          "line": 2,
+          "column": 3,
+          "message": 4
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "^.*VITE.*$",
+          "endsPattern": "^.*Local:.*http://localhost:5173/.*$"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "runOptions": { "instanceLimit": 1 }
+    }
+  ]
+}

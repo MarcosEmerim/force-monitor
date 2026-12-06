@@ -123,6 +123,16 @@ Colunas: `origem`, `tipo`, `recebido_em_utc`, `tempo_sessao_ms`, `epoca_esp32`, 
 
 ## Editar e verificar
 
+### Depurar no VS Code com F5
+
+Com as dependências instaladas, abra esta pasta (a que contém `package.json`) no VS Code e pressione **F5**. Se aparecer uma escolha, selecione **Force Monitor: Chrome (F5)**. A tarefa inicia o Vite, aguarda a URL local ficar pronta e abre o Chrome com o depurador. Também há uma configuração **Force Monitor: Edge**, caso prefira esse navegador instalado.
+
+Coloque breakpoints na margem esquerda dos arquivos `.ts` e `.tsx`. Use **F10** para avançar, **F11** para entrar em uma função e **F5** para continuar. A demo permite testar sem hardware. Para USB, feche o Monitor Serial e autorize o ESP32 no navegador aberto pelo depurador; o perfil de depuração pode exigir uma autorização própria.
+
+**Shift+F5** encerra a depuração do navegador. O Vite permanece na tarefa do terminal para os próximos testes; para encerrá-lo, use **Terminal → Terminate Task** e selecione **Force Monitor: iniciar Vite**. Se já houver um servidor manual na porta 5173, encerre-o antes do F5. A configuração usa porta fixa e `--strictPort` para não abrir por engano outro aplicativo quando a porta estiver ocupada.
+
+O depurador de Chrome/Edge é integrado ao VS Code, sem extensão adicional. As configurações estão em `.vscode/launch.json` e `.vscode/tasks.json`.
+
 ```sh
 npm run typecheck
 npm test

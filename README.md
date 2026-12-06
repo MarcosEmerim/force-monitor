@@ -98,6 +98,8 @@ Se o cancelamento ocorrer durante uma abertura ainda pendente no navegador, a in
 
 ## Calibração e limitações físicas
 
+Quando o firmware informa `ACIMA_DA_FAIXA` ou `ABAIXO_DA_FAIXA` e envia força/massa `null`, os cartões mostram **Fora da faixa**, com o respectivo limite calibrado como referência. Esse limite não é uma medição da carga aplicada. Os dados brutos, as lacunas nos gráficos e a exportação permanecem preservados.
+
 **Não há recálculo de força para dados seriais.** `force_n` e `mass_g` reais vêm do firmware. A função de interpolação no navegador é usada somente para a demonstração.
 
 - Faixa nominal: **100–1000 g**, equivalente a **0,981–9,81 N**, com referência gravitacional de 9,81 m/s².

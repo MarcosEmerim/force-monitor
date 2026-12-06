@@ -87,6 +87,11 @@ export default function App() {
   const noSensor = latest?.status === "SEM_SINAL";
   const force = noSensor ? null : latest?.force_n;
   const mass = noSensor ? null : latest?.mass_g;
+  const outsideRange =
+    latest?.status === "ACIMA_DA_FAIXA" || latest?.status === "ABAIXO_DA_FAIXA";
+  const aboveRange = latest?.status === "ACIMA_DA_FAIXA";
+  const forceOutsideRange = outsideRange && force == null;
+  const massOutsideRange = outsideRange && mass == null;
   const sensorWarning =
     latest && latest.status !== "NORMAL" && latest.status !== "REPOUSO";
   const status = latest
@@ -393,15 +398,27 @@ export default function App() {
                     <span>Força estimada</span>
                     <Gauge size={19} />
                   </div>
-                  <div className="metric-value">
-                    {formatNumber(force)}
-                    <span>N</span>
+                  <div
+                    className={`metric-value${forceOutsideRange ? " metric-range-value" : ""}`}
+                  >
+                    {forceOutsideRange ? (
+                      "Fora da faixa"
+                    ) : (
+                      <>
+                        {formatNumber(force)}
+                        <span>N</span>
+                      </>
+                    )}
                   </div>
                   <div className="metric-bottom">
                     <span
                       className={`mini-indicator ${latest && !sensorWarning ? "ok" : ""}`}
                     />
-                    {status}
+                    <span>
+                      {status}
+                      {forceOutsideRange &&
+                        ` · limite calibrado: ${aboveRange ? "9,81" : "0,981"} N`}
+                    </span>
                   </div>
                 </section>
                 <section className="metric-card">
@@ -422,12 +439,22 @@ export default function App() {
                     <span>Massa equivalente</span>
                     <Weight size={19} />
                   </div>
-                  <div className="metric-value">
-                    {formatNumber(mass, 0)}
-                    <span>g</span>
+                  <div
+                    className={`metric-value${massOutsideRange ? " metric-range-value" : ""}`}
+                  >
+                    {massOutsideRange ? (
+                      "Fora da faixa"
+                    ) : (
+                      <>
+                        {formatNumber(mass, 0)}
+                        <span>g</span>
+                      </>
+                    )}
                   </div>
                   <div className="metric-bottom">
-                    Referência gravitacional: 9,81 m/s²
+                    {massOutsideRange
+                      ? `${aboveRange ? "Acima" : "Abaixo"} da faixa calibrada · limite: ${aboveRange ? "1000" : "100"} g`
+                      : "Referência gravitacional: 9,81 m/s²"}
                   </div>
                 </section>
                 <section className="metric-card samples-card">

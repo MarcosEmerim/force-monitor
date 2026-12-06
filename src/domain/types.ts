@@ -54,6 +54,6 @@ export const STATUS_LABELS: Record<SensorStatus, string> = {
   SEM_SINAL: "Sem sinal do sensor",
   ABAIXO_DA_FAIXA: "Abaixo da faixa",
   ACIMA_DA_FAIXA: "Acima da faixa",
-  BAIXA_SENSIBILIDADE: "Baixa sensibilidade",
+  BAIXA_SENSIBILIDADE: "Região de alta carga",
   NORMAL: "Faixa nominal",
 };

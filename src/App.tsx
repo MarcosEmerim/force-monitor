@@ -93,7 +93,10 @@ export default function App() {
   const forceOutsideRange = outsideRange && force == null;
   const massOutsideRange = outsideRange && mass == null;
   const sensorWarning =
-    latest && latest.status !== "NORMAL" && latest.status !== "REPOUSO";
+    latest &&
+    latest.status !== "NORMAL" &&
+    latest.status !== "REPOUSO" &&
+    latest.status !== "BAIXA_SENSIBILIDADE";
   const status = latest
     ? STATUS_LABELS[latest.status]
     : monitor.stale
@@ -476,11 +479,9 @@ export default function App() {
                 <div className="inline-warning">
                   <TriangleAlert size={16} />
                   <span>
-                    {latest.status === "BAIXA_SENSIBILIDADE"
-                      ? "Baixa sensibilidade física: o zoom amplia o gráfico, mas não aumenta a precisão da estimativa."
-                      : latest.status === "SEM_SINAL"
-                        ? "O firmware informou ausência de sinal. Força e massa estão indisponíveis."
-                        : "Frequência fora da faixa calibrada. Não extrapole força ou massa a partir deste valor."}
+                    {latest.status === "SEM_SINAL"
+                      ? "O firmware informou ausência de sinal. Força e massa estão indisponíveis."
+                      : "Frequência fora da faixa calibrada. Não extrapole força ou massa a partir deste valor."}
                   </span>
                 </div>
               )}
@@ -636,7 +637,7 @@ export default function App() {
                   </span>
                   <span>
                     {frequencyZoom
-                      ? "Enquadramento: 23,6–24,5 Hz · zoom visual, sem ganho de precisão"
+                      ? "Enquadramento: 23,6–24,5 Hz · dados originais preservados"
                       : "Autoescala · amplitude mínima de 0,1 Hz"}
                   </span>
                 </div>
@@ -712,11 +713,11 @@ export default function App() {
                   <span className="section-icon">
                     <FlaskConical size={20} />
                   </span>
-                  <h3>Uma estimativa com contexto.</h3>
+                  <h3>Da calibração à leitura.</h3>
                   <p>
                     Faixa nominal de <strong>0,981 a 9,81 N</strong>. A resposta
-                    do FSR perde sensibilidade nas cargas altas e apresenta
-                    baixa repetibilidade.
+                    do sensor é representada pela curva de calibração. O painel
+                    acompanha os valores enviados pelo ESP32 em tempo real.
                   </p>
                   <button
                     className="text-button accent-text"

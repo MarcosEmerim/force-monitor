@@ -1,4 +1,4 @@
-import { FlaskConical, TriangleAlert } from "lucide-react";
+import { FlaskConical } from "lucide-react";
 import {
   CALIBRATION,
   EXPERIMENTS,
@@ -16,22 +16,11 @@ export function Calibration() {
           <span className="eyebrow">CARACTERIZAÇÃO DO SENSOR</span>
           <h2>Da frequência à força estimada.</h2>
           <p>
-            Resultados experimentais e ajuste usado pelo firmware, apresentados
-            separadamente.
+            Caracterização experimental e pontos de ajuste registrados no
+            painel.
           </p>
         </div>
         <FlaskConical size={32} />
-      </div>
-      <div className="notice warning">
-        <TriangleAlert size={19} />
-        <div>
-          <strong>Calibração provisória · baixa repetibilidade</strong>
-          <p>
-            Especialmente em 100 g e nas cargas altas. Quatro casas decimais na
-            frequência representam a saída recebida; não comprovam exatidão,
-            resolução física ou precisão de força.
-          </p>
-        </div>
       </div>
       <div className="calibration-facts">
         <div>
@@ -46,14 +35,14 @@ export function Calibration() {
           <strong>
             {formatNumber(REST_REFERENCE, 4)} <small>Hz</small>
           </strong>
-          <p>Repouso provisório: 0,73–0,77 Hz</p>
+          <p>Intervalo de repouso registrado: 0,73–0,77 Hz</p>
         </div>
         <div>
-          <span>Baixa sensibilidade</span>
+          <span>Região de alta carga</span>
           <strong>
             ≥ 23,6379 <small>Hz</small>
           </strong>
-          <p>Pequenas variações de Hz, grandes variações de carga.</p>
+          <p>A resposta frequência–carga varia conforme o trecho da curva.</p>
         </div>
       </div>
       <section className="panel">
@@ -137,7 +126,7 @@ export function Calibration() {
         <section className="panel">
           <div className="panel-heading">
             <div>
-              <h3>Dados experimentais</h3>
+              <h3>Histórico experimental</h3>
               <p>Medições originais · primeira rodada com janela de 5 s</p>
             </div>
           </div>
@@ -166,15 +155,15 @@ export function Calibration() {
             </table>
           </div>
           <p className="table-note">
-            100 g: a segunda rodada usa 17,7627 Hz, com reteste instável; houve
-            uma leitura anterior de 7,4927 Hz. O ponto de 50 g foi excluído do
-            ajuste.
+            Registro das rodadas iniciais — 100 g: a segunda rodada usa 17,7627
+            Hz, com reteste instável; houve uma leitura anterior de 7,4927 Hz. O
+            ponto de 50 g foi excluído do ajuste.
           </p>
         </section>
         <section className="panel">
           <div className="panel-heading">
             <div>
-              <h3>Ajuste por trechos do firmware</h3>
+              <h3>Pontos de ajuste registrados</h3>
               <p>Hz → g · interpolação linear entre pontos adjacentes</p>
             </div>
           </div>
@@ -208,9 +197,8 @@ export function Calibration() {
           </div>
           <p className="table-note">
             550 g e 850 g são agrupamentos matemáticos para tornar a curva
-            monotônica, não medições realizadas nessas massas. A inversão de
-            500/600 g e a proximidade de 800/900 g evidenciam limitações do
-            sensor.
+            monotônica, não medições realizadas nessas massas. As leituras ao
+            vivo utilizam os valores calculados pelo firmware do ESP32.
           </p>
         </section>
       </div>
@@ -220,7 +208,7 @@ export function Calibration() {
           <p>
             <strong>Limites de leitura.</strong> Abaixo de 17,7627 Hz ou acima
             de 24,4787 Hz, a leitura fica fora da faixa calibrada, exceto o
-            intervalo provisório de repouso. O painel respeita os números e o
+            intervalo de repouso registrado. O painel respeita os números e o
             status enviados pelo firmware.
           </p>
           <p>
@@ -230,9 +218,8 @@ export function Calibration() {
           </p>
           <p>
             <strong>Zoom de alta força.</strong> O enquadramento 23,6–24,5 Hz
-            amplia visualmente as variações. Ele não recupera sensibilidade
-            física nem separa cargas que o sensor não distingue de forma
-            repetível.
+            permite acompanhar as variações de frequência nessa região. Esse
+            controle altera somente a visualização, mantendo os dados recebidos.
           </p>
           <p>
             <strong>Pressão.</strong> Só pode ser estimada com uma área efetiva

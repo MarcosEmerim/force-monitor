@@ -62,7 +62,9 @@ export function useMonitor() {
       if (previousStatus.current !== data.status) {
         log(
           `Sensor: ${STATUS_LABELS[data.status]}.`,
-          data.status === "NORMAL" || data.status === "REPOUSO"
+          data.status === "NORMAL" ||
+            data.status === "REPOUSO" ||
+            data.status === "BAIXA_SENSIBILIDADE"
             ? "info"
             : "warning",
         );
